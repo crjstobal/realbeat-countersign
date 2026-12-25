@@ -9,9 +9,9 @@ export interface Env {
 
 const MINUTE = 60_000;
 const OPEN_WINDOW = 5 * MINUTE;   // time to open the check on the phone
-const RUN_WINDOW = 2 * MINUTE;    // time to finish once the gestures are revealed
+const RUN_WINDOW = 3 * MINUTE;    // time to finish once the gestures are revealed
 const RETENTION = 24 * 60 * MINUTE;
-const GESTURES = ["blink_3", "smile", "surprise"] as const;
+const GESTURES = ["blink_3", "smile"] as const;
 
 class HttpError extends Error {
   status: number;
@@ -131,8 +131,7 @@ export function createApp(rootPem: string) {
     const id = randomCode(10);
     const verifierToken = toBase64(randomBytes(24));
     const now = Date.now();
-    const pool: string[] = [...GESTURES];
-    const gestures = [0, 1].map(() => pool.splice(randomInt(0, pool.length - 1), 1)[0]);
+    const gestures = randomInt(0, 1) ? [...GESTURES] : [...GESTURES].reverse();
     await env.DB.batch([
       env.DB.prepare("DELETE FROM checks WHERE created_at < ?").bind(now - RETENTION),
       env.DB.prepare(

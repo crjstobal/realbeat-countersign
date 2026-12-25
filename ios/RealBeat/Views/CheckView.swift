@@ -123,7 +123,7 @@ struct CheckView: View {
             Text("You are about to confirm").font(.headline).foregroundStyle(.secondary)
             Text(purpose).font(.system(size: 36, weight: .bold)).tracking(-0.5)
             Text("If you did not expect this, decline. Someone may be pretending to be you.")
-            Text("The camera will read your pulse for about 20 seconds and ask for two gestures.")
+            Text("The camera will read your pulse for about 20 seconds and ask for two gestures. Then Face ID signs your answer.")
                 .foregroundStyle(.secondary)
             Spacer()
             Button { Task { await model.begin() } } label: { Text("It’s me, start").frame(maxWidth: .infinity) }
@@ -181,8 +181,12 @@ struct MeasureView: View {
                     .stroke(Color.beat, style: .init(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
                     .frame(height: 56)
                     .accessibilityHidden(true)
-                Text(session.pulseRate.map { "\(Int($0.rounded())) bpm" } ?? "-- bpm")
-                    .font(.title3.monospacedDigit().bold())
+                if let rate = session.pulseRate {
+                    Text("\(Int(rate.rounded())) bpm").font(.title3.monospacedDigit().bold())
+                } else {
+                    ProgressView()
+                    Text("Measuring").font(.headline)
+                }
             }
             Button("Cancel") { Task { await model.stop("You cancelled this check.") } }
         }
@@ -195,13 +199,12 @@ struct MeasureView: View {
 
     private var title: String {
         switch session.engine.phase {
-        case .findingPulse: "Finding your pulse"
-        case .waiting: "Pulse locked. Get ready"
+        case .findingPulse: session.pulseRate == nil ? "Measuring your pulse" : "Almost there"
+        case .waiting(let next, _): next == 0 ? "Pulse found. Get ready" : "Got it. One more"
         case .prompting(let index, _):
             switch session.engine.gestures[index] {
             case .blink3: "Blink 3 times"
             case .smile: "Smile"
-            case .surprise: "Look surprised"
             }
         case .confirming: "Relax. Checking again"
         case .passed: "Done"
@@ -214,6 +217,8 @@ struct MeasureView: View {
         case .prompting(let index, _):
             session.engine.gestures[index] == .blink3
                 ? "\(session.engine.events) of 3" : "If you already are, relax your face and do it again."
+        case .findingPulse where session.hint == VitalsSession.steadyHint:
+            "Hold still. The first reading takes about 15 seconds."
         default: session.hint
         }
     }

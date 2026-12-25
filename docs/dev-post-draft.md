@@ -10,7 +10,7 @@ tags: devchallenge, presagechallenge
 
 Your CFO is on a video call asking for an urgent transfer. The face and voice look right. Are they?
 
-RealBeat Countersign gives you a second channel. You type what you are being asked to do, and the real person confirms that exact text on their own iPhone with a live pulse, two random gestures and Face ID. Your browser turns green or red.
+RealBeat Countersign gives you a second channel. You type what you are being asked to do, and the real person confirms that exact text on their own iPhone with a live pulse, two gestures on cue and Face ID. Your browser turns green or red.
 
 A pulse alone is not enough, because a scammer has one too. So the pulse proves someone is there now, a Face ID key enrolled beforehand proves who, and App Attest proves the answer came from the real app on a real iPhone.
 
@@ -26,7 +26,7 @@ A pulse alone is not enough, because a scammer has one too. So the pulse proves 
 
 - **Pulse rate** must be stable, with enough confidence, before anything else happens. It is checked again after the gestures.
 - **The arterial pressure waveform** is drawn live, so you can see what the app is reading.
-- **Blinks and expressions** answer two random prompts chosen by the server. Only a change after the prompt counts: holding a smile from the start does not work.
+- **Blinks and expressions** answer two prompts, in a random order and at random moments. Only a change after the prompt counts: holding a smile from the start does not work.
 - **Face validation** stops the check if the face leaves or a second one appears.
 
 I use the Swift SDK with the front camera. `VitalsSession.swift` feeds the signals into `LivenessEngine.swift`, a small state machine with its own tests.

@@ -4,7 +4,6 @@ import Foundation
 enum Gesture: String, Codable, Sendable {
     case blink3 = "blink_3"
     case smile
-    case surprise
 
     var requiredEvents: Int { self == .blink3 ? 3 : 1 }
 }
@@ -13,7 +12,7 @@ enum Gesture: String, Codable, Sendable {
 ///
 /// Pure logic with no SDK types, so it can be tested without a phone:
 /// 1. A steady pulse is measured.
-/// 2. After a delay picked by the server, two random gestures must be performed in order.
+/// 2. After a delay picked by the server, the gestures must be performed in the server's random order.
 /// 3. The pulse must still be there afterwards.
 /// One single face has to stay in frame from start to finish.
 struct LivenessEngine {
@@ -21,7 +20,7 @@ struct LivenessEngine {
         var minimumConfidence = 60.0
         var pulseRange = 40.0...110.0       // validated range in the SmartSpectra model card
         var steadyFor: TimeInterval = 2
-        var gestureWindow: TimeInterval = 6
+        var gestureWindow: TimeInterval = 8
         var reactionFloor: TimeInterval = 0.15
         var maximumFaceGap: TimeInterval = 1.5
         var maximumSecondFace: TimeInterval = 0.5
@@ -35,7 +34,7 @@ struct LivenessEngine {
 
     enum Phase: Equatable {
         case findingPulse
-        case waiting(until: TimeInterval)
+        case waiting(next: Int, until: TimeInterval)
         case prompting(index: Int, since: TimeInterval)
         case confirming(since: TimeInterval)
         case passed
@@ -46,6 +45,7 @@ struct LivenessEngine {
 
     let gestures: [Gesture]
     let promptDelay: TimeInterval
+    let pauseBetween: TimeInterval
     let limits: Limits
 
     private(set) var phase: Phase = .findingPulse
@@ -58,9 +58,10 @@ struct LivenessEngine {
     private var secondFaceSince: TimeInterval?
     private var active: [Gesture: Bool] = [:]
 
-    init(gestures: [Gesture], promptDelay: TimeInterval, limits: Limits = Limits()) {
+    init(gestures: [Gesture], promptDelay: TimeInterval, pauseBetween: TimeInterval = 2, limits: Limits = Limits()) {
         self.gestures = gestures
         self.promptDelay = promptDelay
+        self.pauseBetween = pauseBetween
         self.limits = limits
     }
 
@@ -91,8 +92,8 @@ struct LivenessEngine {
         switch phase {
         case .findingPulse where now - start > limits.pulseTimeout:
             fail(.noPulse)
-        case .waiting(let until) where now >= until:
-            prompt(0, now: now)
+        case .waiting(let next, let until) where now >= until:
+            prompt(next, now: now)
         case .prompting(_, let since) where now - since > limits.gestureWindow:
             fail(.missedGesture)
         case .confirming(let since) where now - since > limits.confirmTimeout:
@@ -121,7 +122,7 @@ struct LivenessEngine {
             }
             let since = steadySince ?? now
             steadySince = since
-            if now - since >= limits.steadyFor { phase = .waiting(until: now + promptDelay) }
+            if now - since >= limits.steadyFor { phase = .waiting(next: 0, until: now + promptDelay) }
         case .confirming(let since) where good && now > since:
             if faceMissingSince == nil, secondFaceSince == nil { phase = .passed }
         default:
@@ -142,7 +143,7 @@ struct LivenessEngine {
         guard events >= gesture.requiredEvents else { return }
         completed.append(gesture)
         if index + 1 < gestures.count {
-            prompt(index + 1, now: now)
+            phase = .waiting(next: index + 1, until: now + pauseBetween)
         } else {
             phase = .confirming(since: now)
         }

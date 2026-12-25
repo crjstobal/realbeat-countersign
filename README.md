@@ -1,6 +1,6 @@
 # RealBeat Countersign
 
-Someone on a call asks you to move money. Is it really them? Ask for a **countersign**: they answer on their own enrolled iPhone with a live pulse, two random gestures and Face ID, and your browser shows whether to trust the request.
+Someone on a call asks you to move money. Is it really them? Ask for a **countersign**: they answer on their own enrolled iPhone with a live pulse, two gestures on cue and Face ID, and your browser shows whether to trust the request.
 
 Built with the [Presage SmartSpectra SDK](https://github.com/Presage-Security/SmartSpectra) for iOS.
 
@@ -9,14 +9,14 @@ Built with the [Presage SmartSpectra SDK](https://github.com/Presage-Security/Sm
 1. **Enroll once.** The iPhone creates a Secure Enclave key that only signs after Face ID. App Attest certifies the genuine app and device, and binds that key to them.
 2. **Pair in person.** You save the other person's contact code through a channel you already trust.
 3. **Ask.** On the web page you pick the contact and write what they are asking for. You get a link and QR code.
-4. **Answer.** Their phone shows that exact text. SmartSpectra finds a steady pulse, two random gestures chosen by the server must follow on cue, and the pulse must still be there afterwards.
+4. **Answer.** Their phone shows that exact text. SmartSpectra finds a steady pulse, the person must smile and blink three times, in a random order and at random moments, and the pulse must still be there afterwards.
 5. **Sign.** Face ID unlocks the key, which signs the request. The page turns green or red.
 
 | Layer | What it proves |
 | --- | --- |
 | Pairing + Face ID key | It is the person you enrolled, not just any human |
 | App Attest | The answer comes from the unmodified app on a real iPhone |
-| SmartSpectra pulse + random gestures | Someone is live in front of the camera now, not a recording that ignores the prompt |
+| SmartSpectra pulse + gestures on cue | Someone is live in front of the camera now, not a recording that ignores the prompt |
 | Signed purpose, nonce, counter | The answer is for this request and cannot be replayed |
 
 ## What it does not do

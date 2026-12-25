@@ -24,10 +24,11 @@ final class VitalsSession {
     @ObservationIgnored private var lastBlink: Int64 = 0
     @ObservationIgnored private var lastExpression: Int64 = 0
 
+    static let steadyHint = "Hold still"
     private static let expressionThreshold: Float = 60
 
     init(gestures: [Gesture], promptDelay: TimeInterval) {
-        engine = LivenessEngine(gestures: gestures, promptDelay: promptDelay)
+        engine = LivenessEngine(gestures: gestures, promptDelay: promptDelay, pauseBetween: .random(in: 2...3.5))
     }
 
     func start() async throws {
@@ -82,7 +83,7 @@ final class VitalsSession {
         if let error = sdk.error { sdkError = error.message }
 
         if let status = sdk.validationStatus {
-            hint = status.code == .ok ? "Hold still" : status.hint
+            hint = status.code == .ok ? Self.steadyHint : status.hint
             switch status.code {
             case .noFaceFound: engine.framing(.noFace, now: now)
             case .multipleFacesFound: engine.framing(.severalFaces, now: now)
@@ -108,13 +109,10 @@ final class VitalsSession {
         for sample in metrics.face.expression where sample.timestamp > lastExpression {
             lastExpression = sample.timestamp
             var happy: Float = 0
-            var surprise: Float = 0
             for score in sample.scores {
                 if score.type == .happy { happy = score.confidence }
-                if score.type == .surprise { surprise = score.confidence }
             }
             engine.observe(.smile, visible: happy >= Self.expressionThreshold, now: now)
-            engine.observe(.surprise, visible: surprise >= Self.expressionThreshold, now: now)
         }
     }
 }

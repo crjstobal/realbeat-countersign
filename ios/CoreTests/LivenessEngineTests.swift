@@ -3,7 +3,7 @@ import XCTest
 
 final class LivenessEngineTests: XCTestCase {
     private func engine(_ gestures: [Gesture] = [.smile, .blink3]) -> LivenessEngine {
-        LivenessEngine(gestures: gestures, promptDelay: 2)
+        LivenessEngine(gestures: gestures, promptDelay: 2, pauseBetween: 1.5)
     }
 
     private func pulse(_ e: inout LivenessEngine, from: Double, to: Double, rate: Double = 70) {
@@ -14,7 +14,7 @@ final class LivenessEngineTests: XCTestCase {
     private func prompted(_ gestures: [Gesture] = [.smile, .blink3]) -> LivenessEngine {
         var e = engine(gestures)
         e.framing(.oneFace, now: 0)
-        for g in [Gesture.smile, .surprise, .blink3] { e.observe(g, visible: false, now: 0) }
+        for g in [Gesture.smile, .blink3] { e.observe(g, visible: false, now: 0) }
         pulse(&e, from: 0, to: 2)
         e.tick(now: 4)
         return e
@@ -28,10 +28,12 @@ final class LivenessEngineTests: XCTestCase {
         var e = prompted()
         XCTAssertEqual(e.currentGesture, .smile)
         e.observe(.smile, visible: true, now: 5)
+        XCTAssertNil(e.currentGesture, "there is a pause between gestures")
+        e.tick(now: 6.5)
         XCTAssertEqual(e.currentGesture, .blink3)
-        blink(&e, at: [6, 6.5, 7])
-        XCTAssertEqual(e.phase, .confirming(since: 7))
-        e.pulse(rate: 72, stable: true, confidence: 80, now: 8)
+        blink(&e, at: [7, 7.5, 8])
+        XCTAssertEqual(e.phase, .confirming(since: 8))
+        e.pulse(rate: 72, stable: true, confidence: 80, now: 9)
         XCTAssertEqual(e.phase, .passed)
         XCTAssertEqual(e.completed, [.smile, .blink3])
     }
@@ -51,7 +53,7 @@ final class LivenessEngineTests: XCTestCase {
 
     func testRecordingThatIgnoresThePromptFails() {
         var e = prompted()
-        e.tick(now: 10.1)
+        e.tick(now: 12.1)
         XCTAssertEqual(e.phase, .failed(.missedGesture))
     }
 
@@ -66,6 +68,7 @@ final class LivenessEngineTests: XCTestCase {
         XCTAssertEqual(e.currentGesture, .smile, "a held smile is not an answer")
         e.observe(.smile, visible: false, now: 6)
         e.observe(.smile, visible: true, now: 7)
+        e.tick(now: 8.5)
         XCTAssertEqual(e.currentGesture, .blink3)
     }
 
@@ -79,7 +82,7 @@ final class LivenessEngineTests: XCTestCase {
         var e = prompted()
         blink(&e, at: [5, 5.5, 6])
         XCTAssertEqual(e.currentGesture, .smile)
-        e.tick(now: 11)
+        e.tick(now: 12.1)
         XCTAssertEqual(e.phase, .failed(.missedGesture))
     }
 
@@ -114,9 +117,10 @@ final class LivenessEngineTests: XCTestCase {
     func testPulseMustSurviveTheGestures() {
         var e = prompted()
         e.observe(.smile, visible: true, now: 5)
-        blink(&e, at: [6, 6.5, 7])
+        e.tick(now: 6.5)
+        blink(&e, at: [7, 7.5, 8])
         e.pulse(rate: 70, stable: false, confidence: 90, now: 10)
-        e.tick(now: 27.5)
+        e.tick(now: 28.5)
         XCTAssertEqual(e.phase, .failed(.pulseLost))
     }
 

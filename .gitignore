@@ -1,0 +1,9 @@
+node_modules/
+.wrangler/
+.dev.vars
+wrangler.e2e.json
+.build/
+Local.xcconfig
+xcuserdata/
+DerivedData/
+.DS_Store

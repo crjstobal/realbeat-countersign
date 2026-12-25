@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealBeat Countersign</title>
+<meta name="description" content="Ask someone to prove it is really them, live, before you trust the call.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><a href="/">RealBeat <b>Countersign</b></a></header>
+<main id="app"><noscript>This page needs JavaScript.</noscript></main>
+
+<template id="t-home">
+  <h1>Is it really them?</h1>
+  <p class="lead">Faces and voices can be faked on a call. Ask for a countersign: their enrolled iPhone, their Face ID and a live pulse.</p>
+  <form id="ask" class="panel">
+    <label>Who is on the call?
+      <select name="contact" required></select>
+    </label>
+    <label>What are they asking you to do?
+      <input name="purpose" required maxlength="140" placeholder="Approve transfer of €25,000" autocomplete="off">
+      <small>They see this exact text and sign it.</small>
+    </label>
+    <button>Ask for a countersign</button>
+    <p class="error" role="alert"></p>
+  </form>
+  <details id="add" class="panel">
+    <summary>Add a contact</summary>
+    <form>
+      <p>Get their contact code <b>in person</b> or through a channel you already trust. Never accept it from the call you are trying to check.</p>
+      <label>Contact code <input name="code" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" class="code"></label>
+      <label>Save as <input name="label" required maxlength="60" placeholder="Dana, my CFO" autocomplete="off"></label>
+      <button>Save contact</button>
+      <p class="error" role="alert"></p>
+    </form>
+    <ul id="contacts"></ul>
+  </details>
+</template>
+
+<template id="t-check">
+  <section class="check" aria-live="polite">
+    <p class="who"></p>
+    <h1 class="verdict"></h1>
+    <p class="detail"></p>
+    <div class="share">
+      <div class="qr"></div>
+      <div>
+        <p>Send them this link, or let them scan the code. It only works on <span class="name"></span>’s enrolled iPhone.</p>
+        <p class="code big"></p>
+        <button type="button" class="copy">Copy link</button>
+      </div>
+    </div>
+    <p class="scope"></p>
+    <a class="again" href="/">Start another check</a>
+  </section>
+</template>
+
+<template id="t-open">
+  <h1>Someone asked for your countersign</h1>
+  <p class="lead">Open it in the app on your enrolled iPhone.</p>
+  <a class="button">Open RealBeat Countersign</a>
+  <p>Nothing happens? Open the app and type this code:</p>
+  <p class="code big"></p>
+</template>
+
+<script src="/qrcode.js"></script>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

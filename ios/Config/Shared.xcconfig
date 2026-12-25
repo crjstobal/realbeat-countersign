@@ -1,0 +1,6 @@
+// Defaults. Your own values go in Local.xcconfig (ignored by git).
+DEVELOPMENT_TEAM =
+PRODUCT_BUNDLE_IDENTIFIER = com.example.realbeat
+PRESAGE_API_KEY =
+BACKEND_HOST =
+#include? "Local.xcconfig"

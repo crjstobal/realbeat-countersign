@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+	<key>PresageAPIKey</key><string>$(PRESAGE_API_KEY)</string>
+	<key>BackendHost</key><string>$(BACKEND_HOST)</string>
+	<key>NSCameraUsageDescription</key><string>The camera reads your pulse and gestures, only during a check you accept. Video never leaves this iPhone.</string>
+	<key>NSFaceIDUsageDescription</key><string>Face ID confirms it is you before your answer is signed.</string>
+	<key>CFBundleURLTypes</key><array><dict>
+		<key>CFBundleURLName</key><string>check</string>
+		<key>CFBundleURLSchemes</key><array><string>realbeat</string></array>
+	</dict></array>
+</dict></plist>

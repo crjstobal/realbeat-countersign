@@ -1,0 +1,48 @@
+---
+title: "RealBeat Countersign: make the caller prove it's really them"
+published: false
+tags: devchallenge, presagechallenge
+---
+
+*This is a submission for the [Presage SmartSpectra SDK Challenge: Round Two](https://dev.to/challenges/presage-2026-12-09)*
+
+## What I Built
+
+Your CFO is on a video call asking for an urgent transfer. The face and voice look right. Are they?
+
+RealBeat Countersign gives you a second channel. You type what you are being asked to do, and the real person confirms that exact text on their own iPhone with a live pulse, two random gestures and Face ID. Your browser turns green or red.
+
+A pulse alone is not enough, because a scammer has one too. So the pulse proves someone is there now, a Face ID key enrolled beforehand proves who, and App Attest proves the answer came from the real app on a real iPhone.
+
+## Demo
+
+<!-- VIDEO. Suggested: 1) enroll and pair, 2) a successful check with the pulse trace visible, 3) another person tries on their own iPhone and is refused, 4) someone ignores the gesture prompt and is refused. -->
+
+## Code
+
+<!-- PUBLIC REPO URL. Setup instructions are in the README. -->
+
+## How It Responds to Human Signals
+
+- **Pulse rate** must be stable, with enough confidence, before anything else happens. It is checked again after the gestures.
+- **The arterial pressure waveform** is drawn live, so you can see what the app is reading.
+- **Blinks and expressions** answer two random prompts chosen by the server. Only a change after the prompt counts: holding a smile from the start does not work.
+- **Face validation** stops the check if the face leaves or a second one appears.
+
+I use the Swift SDK with the front camera. `VitalsSession.swift` feeds the signals into `LivenessEngine.swift`, a small state machine with its own tests.
+
+## Consent and Data Handling
+
+- **Consent:** explicit opt-in at enrollment, iOS camera permission, and every check shows what is being confirmed before the camera starts.
+- **On the phone:** video, pulse and expressions are processed locally and discarded when the check ends.
+- **On my server (Cloudflare):** name, two public keys, a signature counter, and each check's text and yes/no result. Checks older than 24 hours are deleted when the next one is created.
+- **Sharing:** the person who asked sees the result. Heart rate is never shared.
+- **Deletion:** "Delete my identity" removes everything from the server.
+- **SDK telemetry:** disabled. The SDK still contacts Presage to authenticate.
+- **AI services:** none in the app.
+
+It is not a medical device and makes no health claims.
+
+**Limits:** it does not analyse the video in your call app, it cannot stop coercion, and I have not measured accuracy across skin tones or against deepfakes shown on a screen.
+
+<!-- Add what you observed while testing on your iPhone. -->

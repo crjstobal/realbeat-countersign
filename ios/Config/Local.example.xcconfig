@@ -1,0 +1,7 @@
+// Copy to Local.xcconfig and fill in. Never commit Local.xcconfig.
+DEVELOPMENT_TEAM = ABCDE12345
+PRODUCT_BUNDLE_IDENTIFIER = com.yourname.realbeat
+// From https://physiology.presagetech.com
+PRESAGE_API_KEY = your-key
+// Host only, no https://
+BACKEND_HOST = realbeat-countersign.your-subdomain.workers.dev

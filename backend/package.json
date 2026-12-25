@@ -1,0 +1,24 @@
+{
+  "name": "realbeat-countersign-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/attest.test.ts",
+    "test:e2e": "node test/e2e.ts",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "db:remote": "wrangler d1 migrations apply DB --remote",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "cborg": "^7.0.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@types/node": "^26.6.12",
+    "qrcode-generator": "^2.0.4",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

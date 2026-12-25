@@ -18,7 +18,7 @@ A pulse alone is not enough, because a scammer has one too. So the pulse proves 
 
 {% embed VIDEO_URL %}
 
-The left side is the verifier's browser and the right side is the iPhone app. The pulse, waveform and gestures come from a real person through the SmartSpectra SDK.
+The left side is the verifier's browser and the right side is the iPhone app. The pulse, waveform and gestures come from a real person through the SmartSpectra SDK. Sped-up parts are labelled, a few screens are held so you can read them, and the narration is an AI voice from ElevenLabs.
 
 ## Code
 

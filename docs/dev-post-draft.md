@@ -16,11 +16,15 @@ A pulse alone is not enough, because a scammer has one too. So the pulse proves 
 
 ## Demo
 
-<!-- VIDEO. Suggested: 1) enroll and pair, 2) a successful check with the pulse trace visible, 3) another person tries on their own iPhone and is refused, 4) someone ignores the gesture prompt and is refused. -->
+{% embed VIDEO_URL %}
+
+The left side is the verifier's browser and the right side is the iPhone app. The pulse, waveform and gestures come from a real person through the SmartSpectra SDK.
 
 ## Code
 
-<!-- PUBLIC REPO URL. Setup instructions are in the README. -->
+{% embed https://github.com/crjstobal/realbeat-countersign %}
+
+I built this with Claude Code. The README has the setup steps. There is no login: you enroll with Face ID on your own iPhone.
 
 ## How It Responds to Human Signals
 
@@ -30,6 +34,12 @@ A pulse alone is not enough, because a scammer has one too. So the pulse proves 
 - **Face validation** stops the check if the face leaves or a second one appears.
 
 I use the Swift SDK with the front camera. `VitalsSession.swift` feeds the signals into `LivenessEngine.swift`, a small state machine with its own tests.
+
+### What testing on a real iPhone changed
+
+- **The wait looked like a bug.** The pulse is a 12-second average, so the first number takes about 15 seconds. My first version showed "-- bpm" meanwhile, and I thought it had failed. Now it says "Measuring your pulse" and asks you to hold still.
+- **"Look surprised" had to go.** It failed when I tried it, so I kept the smile and the three blinks.
+- **The gestures came too fast.** There is now a short random pause between them, and more time to do each one.
 
 ## Consent and Data Handling
 
@@ -44,5 +54,3 @@ I use the Swift SDK with the front camera. `VitalsSession.swift` feeds the signa
 It is not a medical device and makes no health claims.
 
 **Limits:** it does not analyse the video in your call app, it cannot stop coercion, and I have not measured accuracy across skin tones or against deepfakes shown on a screen.
-
-<!-- Add what you observed while testing on your iPhone. -->

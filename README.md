@@ -7,7 +7,7 @@ Built with the [Presage SmartSpectra SDK](https://github.com/Presage-Security/Sm
 ## How it works
 
 1. **Enroll once.** The iPhone creates a Secure Enclave key that only signs after Face ID. App Attest certifies the genuine app and device, and binds that key to them.
-2. **Pair in person.** You save the other person's contact code through a channel you already trust.
+2. **Pair once.** They send you their contact code through a channel you already trust. In person is safest, but not required.
 3. **Ask.** On the web page you pick the contact and write what they are asking for. You get a link and QR code.
 4. **Answer.** Their phone shows that exact text. SmartSpectra finds a steady pulse, the person must smile and blink three times, in a random order and at random moments, and the pulse must still be there afterwards.
 5. **Sign.** Face ID unlocks the key, which signs the request. The page turns green or red.

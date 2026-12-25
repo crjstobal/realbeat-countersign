@@ -38,7 +38,7 @@ struct HomeView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("Your contact code").font(.headline)
                         Text(contactCode).font(.title3.monospaced()).textSelection(.enabled)
-                        Text("Give it in person to people who may need to check it’s you.")
+                        Text("Share it with people who may need to check it’s you, through a channel they already trust.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                         ShareLink(item: member.id) { Label("Share code", systemImage: "square.and.arrow.up") }

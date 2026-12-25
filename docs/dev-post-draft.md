@@ -10,6 +10,8 @@ tags: devchallenge, presagechallenge
 
 Your CFO is on a video call asking for an urgent transfer. The face and voice look right. Are they?
 
+In 2024, a finance worker in Hong Kong [sent about $25 million](https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk) after a video call where everyone else was a deepfake.
+
 RealBeat Countersign gives you a second channel. You type what you are being asked to do, and the real person confirms that exact text on their own iPhone with a live pulse, two gestures on cue and Face ID. Your browser turns green or red.
 
 A pulse alone is not enough, because a scammer has one too. So the pulse proves someone is there now, a Face ID key enrolled beforehand proves who, and App Attest proves the answer came from the real app on a real iPhone.
